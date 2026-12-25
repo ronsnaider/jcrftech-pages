@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JCRF Tech Solutions · Visión humana, ejecución sintética</title>
+  <meta name="description" content="JCRF Tech Solutions: laboratorio independiente de software propio e IA aplicada. Orquestado por humanos, forjado por IA. Creadores de Vigía Tracker, Anonimiza DLP, Firmalo y DockPulse." />
+  <meta name="theme-color" content="#07090E" />
+  <meta property="og:title" content="JCRF Tech Solutions · Laboratorio de Software &amp; IA" />
+  <meta property="og:description" content="Visión humana, ejecución sintética. Orquestado por humanos, forjado por IA." />
+  <meta property="og:image" content="logo.png" />
+  <link rel="icon" type="image/png" href="logo-mark.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=26" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="is-intro-active">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ============ INTRO VIDEO OVERLAY (PANTALLA COMPLETA) ============ -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-label="Presentación audiovisual de JCRF Tech Solutions">
+    <div class="intro-backdrop" id="intro-backdrop" aria-hidden="true"></div>
+
+    <div class="intro-stage" id="intro-stage">
+      <video id="intro-video" class="intro-video" src="intro.mp4" poster="intro-bg.jpg" playsinline preload="auto" muted></video>
+
+      <div class="intro-hud intro-hud--bottom">
+        <button type="button" class="intro-btn intro-btn--sound" id="intro-sound-btn" aria-pressed="false">
+          <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>
+          <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+          <span id="intro-sound-label">Activar sonido</span>
+        </button>
+
+        <button type="button" class="intro-btn intro-btn--skip" id="intro-skip-btn">
+          <span>Saltar intro</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="intro-progress" aria-hidden="true">
+        <span class="intro-progress-bar" id="intro-progress-bar"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fondo global inteligente (brilla arriba en el Hero y se atenúa al hacer scroll) -->
+  <div class="bg-logo" aria-hidden="true">
+    <div class="bg-logo-art" id="bg-logo-art"></div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="JCRF Tech Solutions, volver al inicio">
+        <span class="logo-box logo-box--sm">
+          <img src="logo-mark.png" alt="" width="36" height="36"
+               onerror="this.parentElement.classList.add('is-fallback')" />
+          <span class="monogram" aria-hidden="true">JCRF</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">JCRF</span>
+          <span class="brand-sub">Tech Solutions</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#ecosistema">Funcionando hoy</a></li>
+          <li><a href="#laboratorio">Laboratorio</a></li>
+          <li><a href="#enfoque">ADN</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow-pill reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            Estudio independiente de software e IA aplicada
+          </p>
+
+          <h1 id="hero-title" class="hero-title reveal">
+            Visión humana,
+            <span class="text-gradient">ejecución sintética.</span>
+          </h1>
+
+          <p class="hero-sub reveal">
+            Aportamos la idea, el criterio y la dirección estratégica junto a vuestras propuestas; nuestra ingeniería
+            de IA construye, prueba y despliega cada línea de código sin cajas negras ni ruido corporativo.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a href="#ecosistema" class="btn btn--primary">
+              Ver software activo
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#laboratorio" class="btn btn--ghost">Laboratorio en forja</a>
+            <button type="button" class="btn-inline-play" id="hero-replay-btn" aria-label="Volver a ver presentación en vídeo">
+              <span class="play-dot" aria-hidden="true">▶</span>
+              Ver intro
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FUNCIONANDO HOY ============ -->
+    <section class="section" id="ecosistema" aria-labelledby="ecosistema-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">En producción · Activos hoy</p>
+          <h2 id="ecosistema-title" class="section-title">Software real, <span>funcionando hoy</span></h2>
+          <p class="section-lead">Aplicaciones y juegos desplegados en abierto, listos para usar desde el navegador o móvil.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--3">
+          <!-- 1: Vigía Tracker -->
+          <article class="lab-card reveal" data-project-card="vigia">
+            <div class="window-stage" data-open-modal role="button" tabindex="0" aria-label="Ver ficha técnica de Vigía Tracker">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-host">vigia.vigiatracker.com</span>
+                <span class="window-badge window-badge--live"><i></i> Activo</span>
+              </div>
+              <div class="lab-preview">
+                <video class="lab-preview-video" src="assets/previews/vigia.mp4" poster="assets/previews/vigia.jpg" autoplay loop muted playsinline preload="metadata"></video>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-head" data-open-modal>
+                <h3 class="lab-title">Vigía Tracker</h3>
+                <span class="lab-sub">Protección y geolocalización familiar 3D</span>
+              </div>
+              <p class="project-summary">Mapas 3D cálidos, rutas escolares seguras, detección de caída o impacto y aviso SOS familiar en tiempo real.</p>
+              <div class="project-actions">
+                <a href="https://vigia.vigiatracker.com" target="_blank" rel="noopener noreferrer" class="project-link-primary">Abrir aplicación ↗</a>
+                <div class="project-actions-right">
+                  <button type="button" class="project-detail-btn" data-open-modal>Ficha</button>
+                  <button type="button" class="lab-vote-btn lab-vote-btn--compact" data-project="vigia" aria-label="Impulsar Vigía Tracker">
+                    <span class="vote-icon" aria-hidden="true">⚡</span>
+                    <strong class="vote-count" data-count-for="vigia">128</strong>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-card-details" hidden>
+              <div class="lab-card-top">
+                <span class="badge badge--live">En producción · v4.5 activa</span>
+                <span class="lab-cat">Android &amp; Web 3D</span>
+              </div>
+              <p class="lab-desc">
+                Plataforma 3D de geolocalización, protección y tranquilidad familiar en tiempo real para hijos y personas mayores. Mapas 3D cálidos, corredores escolares seguros, detección de impacto/vehículo, escucha de emergencia y hasta 5 miembros bajo una misma cuenta familiar.
+              </p>
+
+              <div class="lab-progress-wrap" aria-label="Estado del lanzamiento: v4.5 activa">
+                <div class="lab-progress-meta">
+                  <span>v4.5 hoy: Interfaz 3D, Avatar Vigía y PIN parental</span>
+                  <strong class="is-cyan">100%</strong>
+                </div>
+                <div class="lab-progress-bar"><span style="width: 100%"></span></div>
+              </div>
+
+              <ul class="card-tags">
+                <li>Mapas 3D</li><li>Alerta SOS y Caída</li><li>Escucha de Calma</li><li>PIN Parental</li>
+              </ul>
+
+              <div class="lab-card-foot">
+                <button type="button" class="lab-vote-btn" data-project="vigia" data-label-default="Me gusta" data-label-voted="Te gusta">
+                  <span class="vote-icon" aria-hidden="true">⚡</span>
+                  <span class="vote-label">Me gusta</span>
+                  <strong class="vote-count" data-count-for="vigia">128</strong>
+                </button>
+                <a href="https://vigia.vigiatracker.com" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  Entrar a Vigía Tracker ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2: Dock Fury -->
+          <article class="lab-card reveal" data-project-card="streetturbo">
+            <div class="window-stage" data-open-modal role="button" tabindex="0" aria-label="Ver ficha técnica de Dock Fury">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-host">dockfury.vigiatracker.com</span>
+                <span class="window-badge window-badge--live"><i></i> Jugable</span>
+              </div>
+              <div class="lab-preview">
+                <img class="lab-preview-video" src="assets/previews/dockfury.jpg" alt="Captura de pantalla de Dock Fury" />
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-head" data-open-modal>
+                <h3 class="lab-title">Dock Fury</h3>
+                <span class="lab-sub">Combate arcade &amp; multijugador Wi-Fi</span>
+              </div>
+              <p class="project-summary">Lucha arcade con 21 escenarios, modo torneo, duelo local y partidas entre dos móviles por red Wi-Fi o APK Android.</p>
+              <div class="project-actions">
+                <a href="https://dockfury.vigiatracker.com/" target="_blank" rel="noopener noreferrer" class="project-link-primary">Jugar en web ↗</a>
+                <div class="project-actions-right">
+                  <button type="button" class="project-detail-btn" data-open-modal>Ficha</button>
+                  <button type="button" class="lab-vote-btn lab-vote-btn--compact" data-project="streetturbo" aria-label="Impulsar Dock Fury">
+                    <span class="vote-icon" aria-hidden="true">⚡</span>
+                    <strong class="vote-count" data-count-for="streetturbo">52</strong>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-card-details" hidden>
+              <div class="lab-card-top">
+                <span class="badge badge--live">En producción · Jugable</span>
+                <span class="lab-cat">Arcade &amp; Multiplataforma</span>
+              </div>
+              <p class="lab-desc">
+                Juego de lucha arcade con 21 escenarios, modo torneo, duelo local en el mismo dispositivo, multijugador entre dos móviles por enlace Wi-Fi y compilación nativa en APK Android.
+              </p>
+
+              <div class="lab-progress-wrap" aria-label="Evolución del desarrollo: 90%">
+                <div class="lab-progress-meta">
+                  <span>Motor de combate, Wi-Fi P2P y APK Android</span>
+                  <strong class="is-cyan">90%</strong>
+                </div>
+                <div class="lab-progress-bar"><span style="width: 90%"></span></div>
+              </div>
+
+              <ul class="card-tags">
+                <li>Web &amp; Android APK</li><li>2 Jugadores Wi-Fi</li><li>21 Escenarios</li>
+              </ul>
+
+              <div class="lab-card-foot">
+                <button type="button" class="lab-vote-btn" data-project="streetturbo" data-label-default="Impulsar" data-label-voted="Impulsado">
+                  <span class="vote-icon" aria-hidden="true">⚡</span>
+                  <span class="vote-label">Impulsar</span>
+                  <strong class="vote-count" data-count-for="streetturbo">52</strong>
+                </button>
+                <a href="https://dockfury.vigiatracker.com/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  Jugar en web ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3: Vector 89 -->
+          <article class="lab-card reveal" data-project-card="vector89">
+            <div class="window-stage" data-open-modal role="button" tabindex="0" aria-label="Ver ficha técnica de Vector 89">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-host">vector89.vigiatracker.com</span>
+                <span class="window-badge window-badge--live"><i></i> Jugable</span>
+              </div>
+              <div class="lab-preview">
+                <video class="lab-preview-video" src="assets/previews/vector89.mp4" poster="assets/previews/vector89.jpg" autoplay loop muted playsinline preload="metadata"></video>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-head" data-open-modal>
+                <h3 class="lab-title">Vector 89</h3>
+                <span class="lab-sub">Estrategia geopolítica · 1989</span>
+              </div>
+              <p class="project-summary">Tablero táctico con 5 potencias, mapas Global y Boreal, modo simulador, salas online e IA táctica integrada.</p>
+              <div class="project-actions">
+                <a href="https://vector89.vigiatracker.com" target="_blank" rel="noopener noreferrer" class="project-link-primary">Jugar en web ↗</a>
+                <div class="project-actions-right">
+                  <button type="button" class="project-detail-btn" data-open-modal>Ficha</button>
+                  <button type="button" class="lab-vote-btn lab-vote-btn--compact" data-project="vector89" aria-label="Impulsar Vector 89">
+                    <span class="vote-icon" aria-hidden="true">⚡</span>
+                    <strong class="vote-count" data-count-for="vector89">46</strong>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-card-details" hidden>
+              <div class="lab-card-top">
+                <span class="badge badge--live">En producción · Jugable</span>
+                <span class="lab-cat">Estrategia Geopolítica</span>
+              </div>
+              <p class="lab-desc">
+                Juego de estrategia táctica ambientado en 1989 con 5 potencias jugables, mapas Global y Boreal, modo simulador, salas online multijugador y manual de campo ilustrado.
+              </p>
+
+              <div class="lab-progress-wrap" aria-label="Evolución del desarrollo: 70%">
+                <div class="lab-progress-meta">
+                  <span>Tablero geopolítico, salas online e IA táctica</span>
+                  <strong class="is-cyan">70%</strong>
+                </div>
+                <div class="lab-progress-bar"><span style="width: 70%"></span></div>
+              </div>
+
+              <ul class="card-tags">
+                <li>5 Potencias</li><li>Salas Online</li><li>Motor Táctico 1989</li>
+              </ul>
+
+              <div class="lab-card-foot">
+                <button type="button" class="lab-vote-btn" data-project="vector89" data-label-default="Impulsar" data-label-voted="Impulsado">
+                  <span class="vote-icon" aria-hidden="true">⚡</span>
+                  <span class="vote-label">Impulsar</span>
+                  <strong class="vote-count" data-count-for="vector89">46</strong>
+                </button>
+                <a href="https://vector89.vigiatracker.com" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  Jugar en web ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LABORATORIO EN EVOLUCIÓN ============ -->
+    <section class="section" id="laboratorio" aria-labelledby="lab-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Laboratorio en evolución · Próximos lanzamientos</p>
+          <h2 id="lab-title" class="section-title">Proyectos en <span>fase de forja</span></h2>
+          <p class="section-lead">
+            Herramientas que estamos cocinando ahora mismo. Pulsa <strong>Impulsar</strong> en las que más te interesen para ayudarnos a decidir cuál lanzamos antes.
+          </p>
+          <div class="lab-pulse-bar" aria-label="Termómetro de interés de la comunidad">
+            <span><span aria-hidden="true">⚡</span> <strong class="is-cyan" id="total-votes-display">445</strong> impulsos acumulados</span>
+            <span class="pulse-sep" aria-hidden="true">·</span>
+            <span>En cabeza en laboratorio: <strong id="top-project-display">Anonimiza DLP</strong></span>
+          </div>
+        </header>
+
+        <div class="lab-grid lab-grid--3">
+          <!-- Proyecto 1: Anonimiza DLP -->
+          <article class="lab-card reveal" data-project-card="anonimiza">
+            <div class="window-stage" data-open-modal role="button" tabindex="0" aria-label="Ver detalles de Anonimiza DLP">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-host">anonimiza · desktop local</span>
+                <span class="window-badge">Prototipo · 80%</span>
+              </div>
+              <div class="lab-preview">
+                <video class="lab-preview-video" src="assets/previews/anonimiza.mp4" poster="assets/previews/anonimiza.jpg" autoplay loop muted playsinline preload="metadata"></video>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-head" data-open-modal>
+                <h3 class="lab-title">Anonimiza DLP</h3>
+                <span class="lab-sub">Privacidad documental 100% local</span>
+              </div>
+              <p class="project-summary">Detecta y sustituye nombres, DNI y datos sensibles en Word, PDF o texto con mapeo reversible antes de usar cualquier IA.</p>
+              <div class="card-mini-progress" aria-label="Progreso 80%">
+                <div class="card-mini-track"><span style="width: 80%"></span></div>
+                <span>80%</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="lab-vote-btn" data-project="anonimiza" data-label-default="Impulsar" data-label-voted="Impulsado">
+                  <span class="vote-icon" aria-hidden="true">⚡</span>
+                  <span class="vote-label">Impulsar</span>
+                  <strong class="vote-count" data-count-for="anonimiza">78</strong>
+                </button>
+                <button type="button" class="project-detail-btn" data-open-modal>Ver detalles →</button>
+              </div>
+            </div>
+
+            <div class="lab-card-details" hidden>
+              <div class="lab-card-top">
+                <span class="badge">Prototipo funcional · 80%</span>
+                <span class="lab-cat">Privacidad Documental</span>
+              </div>
+              <p class="lab-desc">
+                Aplicación de escritorio autónoma que detecta y reemplaza nombres, DNI, cuentas y datos sensibles en documentos (<code>.docx</code>, <code>.pdf</code>, <code>.txt</code>) con mapeo reversible antes de subirlos a cualquier IA.
+              </p>
+
+              <div class="lab-progress-wrap" aria-label="Evolución del desarrollo: 80%">
+                <div class="lab-progress-meta">
+                  <span>Instalador Desktop y motor reversible activo</span>
+                  <strong class="is-cyan">80%</strong>
+                </div>
+                <div class="lab-progress-bar"><span style="width: 80%"></span></div>
+              </div>
+
+              <ul class="card-tags">
+                <li>100% Offline</li><li>Mapeo Reversible</li><li>Word / PDF / TXT</li>
+              </ul>
+
+              <div class="lab-card-foot">
+                <button type="button" class="lab-vote-btn" data-project="anonimiza" data-label-default="Impulsar" data-label-voted="Impulsado">
+                  <span class="vote-icon" aria-hidden="true">⚡</span>
+                  <span class="vote-label">Impulsar</span>
+                  <strong class="vote-count" data-count-for="anonimiza">78</strong>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 3: Firmalo -->
+          <article class="lab-card reveal" data-project-card="firmalo">
+            <div class="window-stage" data-open-modal role="button" tabindex="0" aria-label="Ver detalles de Firmalo">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-host">firmalo · sqlite zero-cloud</span>
+                <span class="window-badge">Lab · 75%</span>
+              </div>
+              <div class="lab-preview">
+                <video class="lab-preview-video" src="assets/previews/firmalo.mp4" poster="assets/previews/firmalo.jpg" autoplay loop muted playsinline preload="metadata"></video>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-head" data-open-modal>
+                <h3 class="lab-title">Firmalo</h3>
+                <span class="lab-sub">Firma en vivo zero-cloud</span>
+              </div>
+              <p class="project-summary">Carga plantillas Word, define campos dinámicos y captura firmas en SQLite local sin cuotas ni nubes externas.</p>
+              <div class="card-mini-progress" aria-label="Progreso 75%">
+                <div class="card-mini-track"><span style="width: 75%"></span></div>
+                <span>75%</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="lab-vote-btn" data-project="firmalo" data-label-default="Impulsar" data-label-voted="Impulsado">
+                  <span class="vote-icon" aria-hidden="true">⚡</span>
+                  <span class="vote-label">Impulsar</span>
+                  <strong class="vote-count" data-count-for="firmalo">43</strong>
+                </button>
+                <button type="button" class="project-detail-btn" data-open-modal>Ver detalles →</button>
+              </div>
+            </div>
+
+            <div class="lab-card-details" hidden>
+              <div class="lab-card-top">
+                <span class="badge">En laboratorio · 75%</span>
+                <span class="lab-cat">Gestión Documental</span>
+              </div>
+              <p class="lab-desc">
+                Carga tus propias plantillas Word (<code>.docx</code>), configura campos dinámicos al vuelo y captura firmas en pantalla guardando todo en base de datos SQLite local, sin pagar cuotas por firma ni subir contratos a nubes ajenas.
+              </p>
+
+              <div class="lab-progress-wrap" aria-label="Evolución del desarrollo: 75%">
+                <div class="lab-progress-meta">
+                  <span>Motor SQLite local y captura de firma listos</span>
+                  <strong class="is-cyan">75%</strong>
+                </div>
+                <div class="lab-progress-bar"><span style="width: 75%"></span></div>
+              </div>
+
+              <ul class="card-tags">
+                <li>Sin Nube Externa</li><li>Plantillas .docx</li><li>SQLite Local</li>
+              </ul>
+
+              <div class="lab-card-foot">
+                <button type="button" class="lab-vote-btn" data-project="firmalo" data-label-default="Impulsar" data-label-voted="Impulsado">
+                  <span class="vote-icon" aria-hidden="true">⚡</span>
+                  <span class="vote-label">Impulsar</span>
+                  <strong class="vote-count" data-count-for="firmalo">43</strong>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 4: DockPulse WMS -->
+          <article class="lab-card reveal" data-project-card="dockpulse">
+            <div class="window-stage" data-open-modal role="button" tabindex="0" aria-label="Ver detalles de DockPulse WMS">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-host">dockpulse · sga táctico</span>
+                <span class="window-badge">En forja · 65%</span>
+              </div>
+              <div class="lab-preview">
+                <video class="lab-preview-video" src="assets/previews/dockpulse.mp4" poster="assets/previews/dockpulse.jpg" autoplay loop muted playsinline preload="metadata"></video>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-head" data-open-modal>
+                <h3 class="lab-title">DockPulse WMS</h3>
+                <span class="lab-sub">Sistema de gestión de almacenes</span>
+              </div>
+              <p class="project-summary">SGA ultrarrápido para control de stock, muelles y trazabilidad en tiempo real sin la pesadez del software clásico.</p>
+              <div class="card-mini-progress" aria-label="Progreso 65%">
+                <div class="card-mini-track"><span style="width: 65%"></span></div>
+                <span>65%</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="lab-vote-btn" data-project="dockpulse" data-label-default="Impulsar" data-label-voted="Impulsado">
+                  <span class="vote-icon" aria-hidden="true">⚡</span>
+                  <span class="vote-label">Impulsar</span>
+                  <strong class="vote-count" data-count-for="dockpulse">34</strong>
+                </button>
+                <button type="button" class="project-detail-btn" data-open-modal>Ver detalles →</button>
+              </div>
+            </div>
+
+            <div class="lab-card-details" hidden>
+              <div class="lab-card-top">
+                <span class="badge">En desarrollo · 65%</span>
+                <span class="lab-cat">Logística &amp; Operaciones</span>
+              </div>
+              <p class="lab-desc">
+                SGA / WMS de nueva generación con interfaz táctica ultrarrápida para control de stock, entradas/salidas de muelle y trazabilidad operativa en tiempo real sin la lentitud del software industrial clásico.
+              </p>
+
+              <div class="lab-progress-wrap" aria-label="Evolución del desarrollo: 65%">
+                <div class="lab-progress-meta">
+                  <span>Núcleo de inventario y paneles operativos</span>
+                  <strong class="is-cyan">65%</strong>
+                </div>
+                <div class="lab-progress-bar"><span style="width: 65%"></span></div>
+              </div>
+
+              <ul class="card-tags">
+                <li>SGA / WMS</li><li>Baja Latencia</li><li>Interfaz Táctica</li>
+              </ul>
+
+              <div class="lab-card-foot">
+                <button type="button" class="lab-vote-btn" data-project="dockpulse" data-label-default="Impulsar" data-label-voted="Impulsado">
+                  <span class="vote-icon" aria-hidden="true">⚡</span>
+                  <span class="vote-label">Impulsar</span>
+                  <strong class="vote-count" data-count-for="dockpulse">34</strong>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ADN Y MODELO DEL ESTUDIO ============ -->
+    <section class="section" id="enfoque" aria-labelledby="enfoque-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">ADN y modelo del estudio</p>
+          <h2 id="enfoque-title" class="section-title">Construimos contigo, <span>forjamos sin descanso</span></h2>
+          <p class="section-lead">Cuatro principios con los que diseñamos, construimos y evolucionamos cada herramienta junto a la comunidad.</p>
+        </header>
+
+        <ol class="dna-grid">
+          <li class="dna-card reveal">
+            <div class="dna-top">
+              <span class="dna-idx">01</span>
+              <span class="dna-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>
+              </span>
+            </div>
+            <h3>Dirección humana, forja sintética</h3>
+            <p>El concepto, la ética y las decisiones de producto son 100 % humanos; la programación intensiva, pruebas y ensamblaje los ejecutan agentes de IA bajo control directo.</p>
+          </li>
+
+          <li class="dna-card reveal">
+            <div class="dna-top">
+              <span class="dna-idx">02</span>
+              <span class="dna-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>
+              </span>
+            </div>
+            <h3>Software propio sin cajas negras</h3>
+            <p>De la idea al código en producción: aplicaciones web 3D, móviles y de escritorio transparentes, auditables y sin capas innecesarias.</p>
+          </li>
+
+          <li class="dna-card reveal">
+            <div class="dna-top">
+              <span class="dna-idx">03</span>
+              <span class="dna-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </span>
+            </div>
+            <h3>Privacidad y soberanía local</h3>
+            <p>Priorizamos bases de datos locales, anonimización offline y cifrado real donde el usuario conserva siempre el control de su información.</p>
+          </li>
+
+          <li class="dna-card reveal">
+            <div class="dna-top">
+              <span class="dna-idx">04</span>
+              <span class="dna-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </span>
+            </div>
+            <h3>Evolución en abierto</h3>
+            <p>Mostramos el avance real desde el prototipo hasta producción y escuchamos los impulsos de la comunidad para priorizar lanzamientos.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO (oculto temporalmente) ============ -->
+    <section class="section" id="contacto" aria-labelledby="contacto-title" hidden>
+      <div class="container contact">
+        <div class="contact-info reveal">
+          <p class="eyebrow">Contacto directo</p>
+          <h2 id="contacto-title" class="section-title">¿Hablamos de un <span>proyecto o idea?</span></h2>
+          <p class="section-lead">
+            Si te interesa probar alguna de las herramientas de nuestro laboratorio, proponernos un desarrollo a medida o compartir feedback, escríbenos por aquí. Leemos cada mensaje personalmente.
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              </span>
+              <div>
+                <span class="contact-k">Buzón del Estudio</span>
+                <a href="mailto:contacto@jcrftech.com">contacto@jcrftech.com</a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <div>
+                <span class="contact-k">Operativa</span>
+                <span>España · Estudio independiente 100 % digital</span>
+              </div>
+            </li>
+            <li>
+              <span class="contact-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+              </span>
+              <div>
+                <span class="contact-k">Arquitectura</span>
+                <span>Dirección humana · Ingeniería IA</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="contact-form" novalidate aria-describedby="form-status">
+          <div class="field">
+            <label>¿Qué te trae por aquí?</label>
+            <div class="topic-pills" role="radiogroup" aria-label="Motivo del mensaje">
+              <button type="button" class="topic-pill is-active" data-topic="Probar un proyecto del Laboratorio">
+                Probar beta
+              </button>
+              <button type="button" class="topic-pill" data-topic="Proponer un desarrollo o idea">
+                Proponer idea
+              </button>
+              <button type="button" class="topic-pill" data-topic="Feedback o consulta general">
+                Consulta general
+              </button>
+            </div>
+            <input type="hidden" id="topic" name="topic" value="Probar un proyecto del Laboratorio" />
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Nombre o empresa</label>
+              <input id="name" name="name" type="text" autocomplete="organization" required minlength="2"
+                     placeholder="Ej. Carlos · Estudio" aria-describedby="name-error" />
+              <p class="field-error" id="name-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" autocomplete="email" required
+                     placeholder="tu@correo.com" aria-describedby="email-error" />
+              <p class="field-error" id="email-error" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="4" required minlength="10"
+                      placeholder="Cuéntanos qué proyecto te interesa probar o qué idea tienes en mente…" aria-describedby="message-error"></textarea>
+            <p class="field-error" id="message-error" role="alert"></p>
+          </div>
+
+          <div class="field field--check">
+            <input id="privacy" name="privacy" type="checkbox" required aria-describedby="privacy-error" />
+            <label for="privacy">Acepto la <a href="#contacto" data-noop-link>política de privacidad</a> (sin spam ni cesión de datos).</label>
+            <p class="field-error" id="privacy-error" role="alert"></p>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block">
+            <span class="btn-label">Enviar mensaje</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#top" class="brand">
+        <span class="logo-box logo-box--sm">
+          <img src="logo-mark.png" alt="" width="36" height="36"
+               onerror="this.parentElement.classList.add('is-fallback')" />
+          <span class="monogram" aria-hidden="true">JCRF</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">JCRF</span>
+          <span class="brand-sub">Tech Solutions</span>
+        </span>
+      </a>
+
+      <p class="footer-copy">© <span id="year">2026</span> JCRF Tech Solutions · Visión humana, ejecución sintética.</p>
+
+      <p class="footer-visitor" id="visitor-counter" aria-live="polite" hidden>
+        Eres el visitante <strong id="visitor-num"></strong>
+      </p>
+
+      <nav aria-label="Enlaces legales">
+        <ul class="footer-legal">
+          <li><a href="#aviso-legal" data-open-legal="aviso">Aviso legal</a></li>
+          <li><a href="#privacidad" data-open-legal="privacidad">Privacidad</a></li>
+          <li><a href="#cookies" data-open-legal="cookies">Cookies</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Pop-up flotante de proyecto del Laboratorio -->
+  <div class="lab-modal" id="lab-modal" role="dialog" aria-modal="true" aria-labelledby="lab-modal-title" hidden>
+    <div class="lab-modal-backdrop" data-close-modal></div>
+    <div class="lab-modal-dialog" role="document">
+      <div class="lab-modal-header">
+        <div class="lab-modal-meta" id="lab-modal-meta"></div>
+        <button type="button" class="lab-modal-close" id="lab-modal-close" aria-label="Cerrar ventana" data-close-modal>✕</button>
+      </div>
+      <div class="lab-modal-media" id="lab-modal-media"></div>
+      <div class="lab-modal-content">
+        <h3 class="lab-modal-title" id="lab-modal-title"></h3>
+        <div class="lab-modal-body" id="lab-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up flotante legal (Aviso legal, Privacidad y Cookies) -->
+  <div class="lab-modal" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
+    <div class="lab-modal-backdrop" data-close-legal></div>
+    <div class="lab-modal-dialog legal-modal-dialog" role="document">
+      <div class="lab-modal-header">
+        <div class="legal-tabs" role="tablist" aria-label="Documentación legal">
+          <button type="button" class="legal-tab is-active" role="tab" aria-selected="true" data-legal-tab="aviso">Aviso legal</button>
+          <button type="button" class="legal-tab" role="tab" aria-selected="false" data-legal-tab="privacidad">Privacidad</button>
+          <button type="button" class="legal-tab" role="tab" aria-selected="false" data-legal-tab="cookies">Cookies</button>
+        </div>
+        <button type="button" class="lab-modal-close" id="legal-modal-close" aria-label="Cerrar ventana legal" data-close-legal>✕</button>
+      </div>
+
+      <div class="legal-modal-content">
+        <h3 class="lab-modal-title" id="legal-modal-title">Aviso legal</h3>
+
+        <div class="legal-panel" data-legal-panel="aviso">
+          <p><strong>Titularidad:</strong> Este sitio web pertenece a <strong>JCRF Tech Solutions</strong>, proyecto independiente de software e inteligencia artificial aplicada (España), accesible en <code>jcrftech.vigiatracker.com</code>.</p>
+          <p><strong>Objeto informativo:</strong> La página tiene carácter exclusivamente demostrativo e informativo sobre nuestros desarrollos propios y prototipos de laboratorio. Actualmente no se prestan servicios comerciales ni se realizan contrataciones a través de este sitio.</p>
+          <p><strong>Propiedad intelectual:</strong> Los nombres, diseños, vídeos de muestra, textos y código mostrados pertenecen a JCRF Tech Solutions o se utilizan con fines demostrativos. Queda prohibida su reproducción comercial sin autorización.</p>
+          <p><strong>Enlaces externos:</strong> Las aplicaciones y juegos enlazados (como Vigía Tracker, Dock Fury o Vector 89) operan en sus propios subdominios y se rigen por sus respectivas condiciones.</p>
+        </div>
+
+        <div class="legal-panel" data-legal-panel="privacidad" hidden>
+          <p><strong>Sin recogida de datos personales:</strong> Esta web escaparate no dispone de registro de usuarios, pasarela de pago ni formularios de contacto activos, por lo que no recaba ni almacena datos personales identificativos.</p>
+          <p><strong>Recursos externos:</strong> Para mostrar las tipografías de la interfaz se realizan peticiones técnicas estándar a Google Fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>), lo que conlleva la comunicación técnica habitual de la dirección IP del navegador.</p>
+          <p><strong>Aplicaciones enlazadas:</strong> Si accedes a cualquiera de los proyectos externos en producción desde los enlaces de la web, consulta las condiciones de privacidad propias de cada aplicación.</p>
+        </div>
+
+        <div class="legal-panel" data-legal-panel="cookies" hidden>
+          <p><strong>Sin cookies de seguimiento ni publicidad:</strong> Este sitio web no utiliza cookies propias ni de terceros con fines publicitarios, analíticos o de perfilado.</p>
+          <p><strong>Almacenamiento técnico local:</strong> Únicamente empleamos el almacenamiento local del navegador (<code>localStorage</code>, claves <code>jcrf_lab_votes_v1</code> y <code>jcrf_visitor_number</code>) para recordar en tu dispositivo qué proyectos has impulsado y evitar contar tus recargas como visitas nuevas.</p>
+          <p><strong>Cómo borrarlo:</strong> Puedes eliminar estos datos en cualquier momento borrando los datos del sitio desde la configuración de tu navegador.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=26" defer></script>
+</body>
+</html>
